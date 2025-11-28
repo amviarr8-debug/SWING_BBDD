@@ -9,12 +9,20 @@ package modelo;
  * @author Manolo
  */
 public class Persona {
-    private int id;
+    private String dni;
     private String nombre;
     private String apellido;
     private String email;
     private int edad;
 
+    public Persona(String dni, String nombre, String apellido, String email, int edad) {
+        this.dni = dni;
+        this.nombre = nombre;
+        this.apellido = apellido;
+        this.email = email;
+        this.edad = edad;
+    }
+    
     public Persona( String nombre, String apellido, String email, int edad) {
         this.nombre = nombre;
         this.apellido = apellido;
@@ -25,8 +33,12 @@ public class Persona {
     public Persona() {
     }
 
-    public int getId() {
-        return id;
+    public void setDni(String dni) {
+        this.dni = dni;
+    }
+
+    public String getdni() {
+        return dni;
     }
 
     public String getNombre() {
@@ -63,9 +75,7 @@ public class Persona {
 
     @Override
     public String toString() {
-        return "Persona{" + "id=" + id + ", nombre=" + nombre + ", apellido=" + apellido + ", email=" + email + ", edad=" + edad + '}';
+        return "Persona{" + "id=" +dni + ", nombre=" + nombre + ", apellido=" + apellido + ", email=" + email + ", edad=" + edad + '}';
     }
-    
-    
-    
+ 
 }

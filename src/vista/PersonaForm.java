@@ -6,15 +6,19 @@ package vista;
 
 import controlador.Conector;
 import javax.swing.JOptionPane;
+import javax.swing.JTextField;
 import modelo.Persona;
+import static vista.TablaPersona.tryParseToInt;
 
 /**
  *
  * @author Manolo
  */
 public class PersonaForm extends javax.swing.JDialog {
-            Conector cn;
-            Persona p;
+
+    Conector cn;
+    Persona p;
+
     /**
      * Creates new form PersonaForm
      */
@@ -22,7 +26,7 @@ public class PersonaForm extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
         cn = new Conector();
-        
+
     }
 
     /**
@@ -45,6 +49,8 @@ public class PersonaForm extends javax.swing.JDialog {
         jtEdad = new javax.swing.JTextField();
         jbGuardar = new javax.swing.JButton();
         jbGuardar1 = new javax.swing.JButton();
+        jtDni = new javax.swing.JTextField();
+        jLabel6 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -98,33 +104,48 @@ public class PersonaForm extends javax.swing.JDialog {
             }
         });
 
+        jtDni.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jtDniActionPerformed(evt);
+            }
+        });
+
+        jLabel6.setText("DNI");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(122, 122, 122)
-                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(57, 57, 57)
                         .addComponent(jbGuardar)
                         .addGap(86, 86, 86)
                         .addComponent(jbGuardar1))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(69, 69, 69)
+                        .addGap(76, 76, 76)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel3)
-                            .addComponent(jLabel2))
-                        .addGap(38, 38, 38)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jtApellidos, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jtEdad, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addGroup(layout.createSequentialGroup()
+                                    .addGap(46, 46, 46)
+                                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                    .addComponent(jLabel6)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jtDni, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel3)
+                                    .addComponent(jLabel2))
+                                .addGap(38, 38, 38)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jtApellidos, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jtEdad, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE))))))
                 .addContainerGap(99, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -132,7 +153,11 @@ public class PersonaForm extends javax.swing.JDialog {
             .addGroup(layout.createSequentialGroup()
                 .addGap(24, 24, 24)
                 .addComponent(jLabel1)
-                .addGap(21, 21, 21)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jtDni, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel6))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel3))
@@ -148,11 +173,11 @@ public class PersonaForm extends javax.swing.JDialog {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel5)
                     .addComponent(jtEdad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(31, 31, 31)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jbGuardar)
                     .addComponent(jbGuardar1))
-                .addContainerGap(34, Short.MAX_VALUE))
+                .addContainerGap(28, Short.MAX_VALUE))
         );
 
         pack();
@@ -179,22 +204,34 @@ public class PersonaForm extends javax.swing.JDialog {
         dispose();
     }//GEN-LAST:event_jbGuardar1ActionPerformed
 
+
     private void jbGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbGuardarActionPerformed
         // TODO add your handling code here:
-        p = new Persona(jtNombre.getText(), jtApellidos.getText(), jtEmail.getText(), Integer.parseInt(jtEdad.getText()));
-        if (!cn.altaPersona(p)){
-            
-            JOptionPane.showMessageDialog(null, "No se ha podido introducir los datos en la base", "Error", JOptionPane.ERROR_MESSAGE);
-        }else{
-            JOptionPane.showMessageDialog(null, "Los datos has sido incluidos en la base de datos ", "COMPLETADO", JOptionPane.INFORMATION_MESSAGE);
-            jtNombre.setText("");
-            jtApellidos.setText("");
-            jtEmail.setText("");
-            jtEdad.setText("");
+        if (!validaDatos()) {
+            TablaPersona.alertaError("Datos introducidos erroneos\n-Todos los campos completos\n-DNI 9 caracteres maximo\n-Edad solo numeros");
+
+        } else {
+
+            p = new Persona(jtDni.getText(), jtNombre.getText(), jtApellidos.getText(), jtEmail.getText(), Integer.parseInt(jtEdad.getText()));
+            if (!cn.altaPersona(p)) {
+
+                JOptionPane.showMessageDialog(null, "No se ha podido introducir los datos en la base", "Error", JOptionPane.ERROR_MESSAGE);
+            } else {
+                JOptionPane.showMessageDialog(null, "Los datos has sido incluidos en la base de datos ", "COMPLETADO", JOptionPane.INFORMATION_MESSAGE);
+                jtDni.setText("");
+                jtNombre.setText("");
+                jtApellidos.setText("");
+                jtEmail.setText("");
+                jtEdad.setText("");
+            }
         }
-        
-        
+
+
     }//GEN-LAST:event_jbGuardarActionPerformed
+
+    private void jtDniActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jtDniActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jtDniActionPerformed
 
     /**
      * @param args the command line arguments
@@ -244,11 +281,36 @@ public class PersonaForm extends javax.swing.JDialog {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JButton jbGuardar;
     private javax.swing.JButton jbGuardar1;
     private javax.swing.JTextField jtApellidos;
+    private javax.swing.JTextField jtDni;
     private javax.swing.JTextField jtEdad;
     private javax.swing.JTextField jtEmail;
     private javax.swing.JTextField jtNombre;
     // End of variables declaration//GEN-END:variables
+
+    
+    
+    /// METODO DE VALIDACION DE DATOS 
+    private boolean validaDatos() {
+        boolean b = true;
+        JTextField[] jtxList = {jtDni, jtNombre, jtApellidos, jtEmail, jtEdad};
+
+        for (JTextField jtxList1 : jtxList) {
+            if (jtxList1.getText().isEmpty()) {
+                b = false;
+            }
+        }
+        if (!tryParseToInt(jtEdad.getText())) {
+            b = false;
+        }
+
+        if (jtDni.getText().length() > 9) {
+            b = false;
+        }
+        return b;
+    }
+
 }
